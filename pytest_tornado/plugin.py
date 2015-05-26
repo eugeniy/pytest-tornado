@@ -1,6 +1,7 @@
 import os
 import types
 import inspect
+import logging
 import functools
 import pytest
 import tornado
@@ -8,6 +9,8 @@ import tornado.gen
 import tornado.testing
 import tornado.httpserver
 import tornado.httpclient
+
+log = logging.getLogger(__name__)
 
 
 def _get_async_test_timeout():
@@ -124,7 +127,8 @@ def http_server(request, io_loop, _unused_port):
     """
     try:
         http_app = request.getfuncargvalue(request.config.option.app_fixture)
-    except Exception:
+    except Exception as exc:
+        log.exception(exc)
         pytest.skip('tornado application fixture not found')
 
     server = tornado.httpserver.HTTPServer(http_app, io_loop=io_loop)
