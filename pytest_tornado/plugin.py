@@ -30,7 +30,7 @@ except AttributeError:
             io_loop = IOLoop.current()
         timeout_handle = io_loop.add_timeout(
             timeout,
-            lambda: result.set_exception(TimeoutError("Timeout")))
+            lambda: result.set_exception(tornado.gen.TimeoutError("Timeout")))
         future.add_done_callback(
             lambda future: io_loop.remove_timeout(timeout_handle))
         return result
